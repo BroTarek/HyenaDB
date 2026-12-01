@@ -39,15 +39,17 @@ public:
   {
     int index=this->HashTag(Element.bufferTag);
     // ✅ Modifies the actual list inside the table
-    this->BuffferTable[index].push_front(Element);
+    this->
+    BuffferTable[index].insert(Element);
   }
   int HashTag(BufferTag bufferTag){
      
      return (bufferTag.four+bufferTag.three+bufferTag.two+bufferTag.one)%7;
   }
-  Page GetPage(BufferTag tag){
+  int GetPageIdInBufferPool(BufferTag tag){
     int index =this->HashTag(tag);
     int PageIndex=this->BuffferTable->get_allocator(index);
+    return PageIndex;
   }
   std::forward_list<DataEntry> *ReturnBufferTableElemnts()
   {
