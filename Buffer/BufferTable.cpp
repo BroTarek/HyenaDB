@@ -3,6 +3,7 @@
 #include <forward_list>
 
 #include <vector>
+#include "Hash.h"
 using namespace std;
 
 struct BufferTag
@@ -43,8 +44,8 @@ public:
     BuffferTable[index].insert(Element);
   }
   int HashTag(BufferTag bufferTag){
-     
-     return (bufferTag.four+bufferTag.three+bufferTag.two+bufferTag.one)%7;
+     uint32_t h = hyena::HashTagFields(bufferTag.one, bufferTag.two, bufferTag.three, bufferTag.four);
+     return static_cast<int>(hyena::BucketFor(h, this->BufferTableSize));
   }
   int GetPageIdInBufferPool(BufferTag tag){
     int index =this->HashTag(tag);
